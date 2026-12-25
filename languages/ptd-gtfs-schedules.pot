@@ -69,7 +69,7 @@ msgid "Settings"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:93
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:387
 msgid "Report a problem or suggest an idea"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgid "Find a stop"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:154
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:359
 msgid "Getting started"
 msgstr ""
 
@@ -184,10 +184,12 @@ msgid "Stop name, code or id"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:295
+#: templates/stop-search.php:35
 msgid "Search"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:299
+#: src/Frontend/StopResults.php:45
 msgid "No stops found."
 msgstr ""
 
@@ -233,19 +235,27 @@ msgstr ""
 msgid "Create one page with the Line timetable block. Every Lines block on the site links there, and it shows the route and timetables of the chosen line."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:381
+#: src/Admin/SettingsPage.php:353
+msgid "Let riders search for their stop"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:354
+msgid "Create one page with the Stop block, then add the Stop search block wherever riders should find it, for example on the home page. The search opens the chosen stop on that page."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:385
 msgid "Problems and ideas"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:386
 msgid "Something does not work, or a feature is missing? Open an issue on GitHub: every report helps us make the plugin better."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:391
 msgid "Contact"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:398
+#: src/Admin/SettingsPage.php:402
 msgid "PTD GTFS Schedules by Public Transit Data."
 msgstr ""
 
@@ -282,39 +292,73 @@ msgid "The feed is missing required files: %s"
 msgstr ""
 
 #. translators: %s: line name, e.g. "N8"
-#: src/Frontend/LinePage.php:198
-#: templates/trip.php:69
+#: src/Frontend/LinePage.php:217
+#: templates/trip.php:68
 #, php-format
 msgid "Line %s"
 msgstr ""
 
-#: src/Frontend/Renderer.php:80
-#: src/Frontend/Renderer.php:120
-#: src/Frontend/Renderer.php:251
+#: src/Frontend/Renderer.php:84
+#: src/Frontend/Renderer.php:124
+#: src/Frontend/Renderer.php:234
+#: src/Frontend/Renderer.php:252
+#: src/Frontend/Renderer.php:340
 msgid "PTD GTFS Schedules: no feed has been imported yet."
 msgstr ""
 
-#: src/Frontend/Renderer.php:86
+#: src/Frontend/Renderer.php:90
 msgid "PTD GTFS Schedules: the feed has no lines of the chosen transport modes."
 msgstr ""
 
-#: src/Frontend/Renderer.php:133
+#: src/Frontend/Renderer.php:137
 msgid "This line is not in the current timetable. Choose a line:"
 msgstr ""
 
-#: src/Frontend/Renderer.php:150
+#: src/Frontend/Renderer.php:154
 msgid "This trip does not run on this day."
 msgstr ""
 
-#: src/Frontend/Renderer.php:151
+#: src/Frontend/Renderer.php:155
 msgid "This trip is no longer in the timetable."
 msgstr ""
 
+#: src/Frontend/Renderer.php:238
+msgid "PTD GTFS Schedules: publish a page with the Stop block first; the search opens stops there."
+msgstr ""
+
+#: src/Frontend/Renderer.php:264
+msgid "This stop is not in the current timetable. Find another stop:"
+msgstr ""
+
 #. translators: %s: stop id
-#: src/Frontend/Renderer.php:258
+#: src/Frontend/Renderer.php:347
 #, php-format
 msgid "PTD GTFS Schedules: there is no stop with id \"%s\" in the feed."
 msgstr ""
+
+#. translators: %d: number of letters
+#: src/Frontend/StopResults.php:41
+#, php-format
+msgid "Type at least %d letter of the name."
+msgid_plural "Type at least %d letters of the name."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of stops listed
+#: src/Frontend/StopResults.php:50
+#, php-format
+msgid "The first %d stop. Type more of the name to narrow it down."
+msgid_plural "The first %d stops. Type more of the name to narrow them down."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of stops
+#: src/Frontend/StopResults.php:54
+#, php-format
+msgid "%d stop found."
+msgid_plural "%d stops found."
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: table name, 2: database error
 #: src/Import/BatchInsert.php:54
@@ -361,7 +405,7 @@ msgid "The feed has no usable stop times."
 msgstr ""
 
 #. translators: 1: number of stops, 2: number of trips, 3: number of stop times
-#: src/Import/Importer.php:238
+#: src/Import/Importer.php:239
 #, php-format
 msgid "Import finished: %1$s stops, %2$s trips, %3$s stop times."
 msgstr ""
@@ -493,17 +537,18 @@ msgid "Departs"
 msgstr ""
 
 #: templates/line.php:74
-#: templates/trip.php:109
+#: templates/trip.php:108
 msgid "on request"
 msgstr ""
 
 #: templates/line.php:79
-#: templates/trip.php:113
+#: templates/stop.php:40
+#: templates/trip.php:112
 msgid "getting off only"
 msgstr ""
 
 #: templates/line.php:81
-#: templates/trip.php:115
+#: templates/trip.php:114
 msgid "getting on only"
 msgstr ""
 
@@ -560,7 +605,7 @@ msgstr ""
 #. translators: %s: where the line goes, e.g. "Jelitkowo"
 #. translators: %s: where the trip goes, e.g. "Jelitkowo"
 #: templates/line.php:186
-#: templates/trip.php:81
+#: templates/trip.php:80
 #, php-format
 msgid "Towards %s"
 msgstr ""
@@ -574,7 +619,7 @@ msgid "some trips only"
 msgstr ""
 
 #: templates/line.php:203
-#: templates/trip.php:93
+#: templates/trip.php:92
 msgid "Stops"
 msgstr ""
 
@@ -614,23 +659,40 @@ msgstr ""
 msgid "Next departure:"
 msgstr ""
 
+#: templates/stop-search.php:32
+msgid "Find your stop"
+msgstr ""
+
+#: templates/stop-search.php:34
+msgid "Stop name"
+msgstr ""
+
+#: templates/stop.php:24
+msgid "Timetables from this stop"
+msgstr ""
+
+#: templates/stop.php:38
+msgid "ends at this stop"
+msgstr ""
+
 #. translators: short for "arrives at", before a time such as 14:32
-#: templates/trip.php:51
+#: templates/trip.php:50
 msgid "arr."
 msgstr ""
 
 #. translators: short for "departs at", before a time such as 14:38
-#: templates/trip.php:52
+#: templates/trip.php:51
 msgid "dep."
 msgstr ""
 
 #. translators: %s: stop name
-#: templates/trip.php:67
+#: templates/trip.php:66
 #, php-format
 msgid "Timetable at %s"
 msgstr ""
 
 #: blocks/line/editor.js:21
+#: blocks/stop/editor.js:21
 msgid "How this page works"
 msgstr ""
 
@@ -682,6 +744,22 @@ msgstr ""
 msgid "Tick the modes to show. With none ticked, the block shows them all."
 msgstr ""
 
+#: blocks/stop-search/editor.js:21
+msgid "How the search works"
+msgstr ""
+
+#: blocks/stop-search/editor.js:22
+msgid "Stops open on the page with the Stop block. Create that page first."
+msgstr ""
+
+#: blocks/stop/editor.js:22
+msgid "Every Stop search block on the site leads to the page with this block, adding the chosen stop to the address. Visitors then see its next departures and its lines."
+msgstr ""
+
+#: blocks/stop/editor.js:23
+msgid "Without a stop in the address, visitors see the search field."
+msgstr ""
+
 #: blocks/line/block.json
 msgctxt "block title"
 msgid "Line timetable"
@@ -699,12 +777,16 @@ msgstr ""
 
 #: blocks/line/block.json
 #: blocks/lines/block.json
+#: blocks/stop-search/block.json
+#: blocks/stop/block.json
 msgctxt "block keyword"
 msgid "timetable"
 msgstr ""
 
 #: blocks/line/block.json
 #: blocks/lines/block.json
+#: blocks/stop-search/block.json
+#: blocks/stop/block.json
 msgctxt "block keyword"
 msgid "GTFS"
 msgstr ""
@@ -727,4 +809,34 @@ msgstr ""
 #: blocks/lines/block.json
 msgctxt "block keyword"
 msgid "network"
+msgstr ""
+
+#: blocks/stop-search/block.json
+msgctxt "block title"
+msgid "Stop search"
+msgstr ""
+
+#: blocks/stop-search/block.json
+msgctxt "block description"
+msgid "A field where riders find their stop by name. It opens stops on the page with the Stop block."
+msgstr ""
+
+#: blocks/stop-search/block.json
+msgctxt "block keyword"
+msgid "stop"
+msgstr ""
+
+#: blocks/stop/block.json
+msgctxt "block title"
+msgid "Stop"
+msgstr ""
+
+#: blocks/stop/block.json
+msgctxt "block description"
+msgid "The stop a visitor chose: its next departures and its lines. Put it on one page: every Stop search block on the site leads there."
+msgstr ""
+
+#: blocks/stop/block.json
+msgctxt "block keyword"
+msgid "departures"
 msgstr ""
