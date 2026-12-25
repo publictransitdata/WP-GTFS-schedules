@@ -349,6 +349,10 @@ final class SettingsPage {
 				__( 'Create a page for timetables', 'ptd-gtfs-schedules' ),
 				__( 'Create one page with the Line timetable block. Every Lines block on the site links there, and it shows the route and timetables of the chosen line.', 'ptd-gtfs-schedules' ),
 			),
+			array(
+				__( 'Let riders search for their stop', 'ptd-gtfs-schedules' ),
+				__( 'Create one page with the Stop block, then add the Stop search block wherever riders should find it, for example on the home page. The search opens the chosen stop on that page.', 'ptd-gtfs-schedules' ),
+			),
 		);
 		?>
 		<section class="ptd-gtfs-admin__card">

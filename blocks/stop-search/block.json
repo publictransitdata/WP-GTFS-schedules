@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ptd-gtfs-schedules/stop-search",
+	"title": "Stop search",
+	"category": "widgets",
+	"icon": "search",
+	"description": "A field where riders find their stop by name. It opens stops on the page with the Stop block.",
+	"keywords": [ "stop", "timetable", "GTFS" ],
+	"textdomain": "ptd-gtfs-schedules",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"style": "ptd-gtfs-schedules"
+}

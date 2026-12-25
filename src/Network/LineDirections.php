@@ -25,6 +25,13 @@ final class LineDirections {
 	}
 
 	/**
+	 * Tells the directions of a line apart; sorted by this key they are in direction order.
+	 */
+	public static function key_of( string|int|null $direction_id, string $headsign ): int|string {
+		return null === $direction_id ? 'headsign:' . $headsign : (int) $direction_id;
+	}
+
+	/**
 	 * For each direction: the stops most of its trips call at (so short workings and trips to the
 	 * depot do not hide the full route), how the other trips differ from it, and a note for each
 	 * trip that does. Feeds without direction_id get one direction per headsign.
@@ -51,7 +58,7 @@ final class LineDirections {
 		$calls_by_stop  = array();
 
 		foreach ( $trips as $trip ) {
-			$direction = null === $trip['direction_id'] ? 'headsign:' . $trip['headsign'] : (int) $trip['direction_id'];
+			$direction = self::key_of( $trip['direction_id'], $trip['headsign'] );
 			$stop_ids  = array();
 
 			foreach ( $trip['stop_ids'] as $position => $stop_id ) {

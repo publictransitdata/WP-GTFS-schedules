@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ptd-gtfs-schedules/stop",
+	"title": "Stop",
+	"category": "widgets",
+	"icon": "location",
+	"description": "The stop a visitor chose: its next departures and its lines. Put it on one page: every Stop search block on the site leads there.",
+	"keywords": [ "departures", "timetable", "GTFS" ],
+	"textdomain": "ptd-gtfs-schedules",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./editor.js",
+	"style": "ptd-gtfs-schedules"
+}

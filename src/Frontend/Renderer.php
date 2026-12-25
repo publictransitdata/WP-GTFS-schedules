@@ -10,6 +10,8 @@ use PtdGtfsSchedules\Network\Line;
 use PtdGtfsSchedules\Network\LineDirection;
 use PtdGtfsSchedules\Network\LineDirections;
 use PtdGtfsSchedules\Network\Lines;
+use PtdGtfsSchedules\Network\StopLine;
+use PtdGtfsSchedules\Network\StopLines;
 use PtdGtfsSchedules\Schedule\Departure;
 use PtdGtfsSchedules\Schedule\Departures;
 use PtdGtfsSchedules\Schedule\ServiceDay;
@@ -23,12 +25,14 @@ use PtdGtfsSchedules\Schedule\Trips;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Builds the HTML of the departure board, the stop timetable and the list of lines.
+ * Builds the HTML of the departure board, the stop timetable, the lists of lines and the stop search.
  * Shared by the blocks, the shortcodes and the REST endpoint that refreshes boards.
  */
 final class Renderer {
 
 	public const MAX_DEPARTURES = 30;
+
+	private const STOP_PAGE_DEPARTURES = 10;
 
 	public static function departure_board( string $stop_id, int $limit ): string {
 		$stop = self::find_stop( $stop_id );
@@ -218,6 +222,91 @@ final class Renderer {
 				'back_url'           => '' !== $back_url ? $back_url : LinePage::url( $line ),
 				'wrapper_attributes' => self::wrapper_attributes( array( 'class' => 'gtfs-trip' ), $is_block ),
 				'attribution'        => Templates::data_attribution(),
+			)
+		);
+	}
+
+	/**
+	 * @param bool $is_block Rendered by the Stop search block, whose wrapper carries the block's own classes and styles.
+	 */
+	public static function stop_search( bool $is_block = false ): string {
+		if ( ! FeedInfo::is_loaded() ) {
+			return Templates::notice_for_editors( __( 'PTD GTFS Schedules: no feed has been imported yet.', 'ptd-gtfs-schedules' ) );
+		}
+
+		if ( '' === StopPage::search_url() ) {
+			return Templates::notice_for_editors( __( 'PTD GTFS Schedules: publish a page with the Stop block first; the search opens stops there.', 'ptd-gtfs-schedules' ) );
+		}
+
+		return self::stop_search_form( '', $is_block );
+	}
+
+	/**
+	 * The stop from ?stop= in the address: its next departures and the lines that call there.
+	 * Without a stop the page is a search field, with the stops found when the form was sent without JavaScript.
+	 *
+	 * @param bool $is_block Rendered by the Stop block, whose wrapper carries the block's own classes and styles.
+	 */
+	public static function stop_page( bool $is_block = false ): string {
+		if ( ! FeedInfo::is_loaded() ) {
+			return Templates::notice_for_editors( __( 'PTD GTFS Schedules: no feed has been imported yet.', 'ptd-gtfs-schedules' ) );
+		}
+
+		$stop_id = StopPage::requested_stop_id();
+
+		if ( '' === $stop_id ) {
+			return self::stop_search_form( StopPage::requested_search(), $is_block );
+		}
+
+		$stop = ( new Stops() )->find( $stop_id );
+
+		if ( null === $stop ) {
+			return '<p class="gtfs-notice">' . esc_html__( 'This stop is not in the current timetable. Find another stop:', 'ptd-gtfs-schedules' ) . '</p>'
+				. self::stop_search_form( '', $is_block );
+		}
+
+		Assets::enqueue_styles();
+		Assets::enqueue_live_refresh();
+
+		return Templates::render(
+			'stop',
+			array(
+				'stop'               => $stop,
+				'departures'         => self::departure_board( $stop->stop_id, self::STOP_PAGE_DEPARTURES ),
+				'lines'              => ( new StopLines() )->at( $stop->stop_id ),
+				'line_url'           => fn( StopLine $stop_line ) => LinePage::url_at_stop( $stop_line->line, $stop_line->direction, $stop_line->stop_id ),
+				'wrapper_attributes' => self::wrapper_attributes( array( 'class' => 'gtfs-stop' ), $is_block ),
+			)
+		);
+	}
+
+	public static function stop_results( StopResults $results ): string {
+		return Templates::render(
+			'stop-results',
+			array(
+				'results'  => $results,
+				'stop_url' => array( StopPage::class, 'url' ),
+			)
+		);
+	}
+
+	private static function stop_search_form( string $search, bool $is_block ): string {
+		Assets::enqueue_styles();
+		Assets::enqueue_stop_search();
+
+		$action = StopPage::search_url();
+		wp_parse_str( (string) wp_parse_url( $action, PHP_URL_QUERY ), $action_args );
+
+		return Templates::render(
+			'stop-search',
+			array(
+				'search'             => $search,
+				'results'            => '' === $search ? '' : self::stop_results( StopResults::of( $search ) ),
+				'action'             => $action,
+				'action_args'        => array_filter( $action_args, 'is_string' ),
+				'results_url'        => RestController::stops_url(),
+				'field_id'           => wp_unique_id( 'gtfs-stop-search-' ),
+				'wrapper_attributes' => self::wrapper_attributes( array( 'class' => 'gtfs-stop-search' ), $is_block ),
 			)
 		);
 	}

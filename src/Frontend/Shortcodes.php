@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  * [ptd_gtfs_timetable stop="123" route="7"]
  * [ptd_gtfs_lines modes="tram,bus" layout="destinations" tabs="yes" night="mixed" heading="3"]
  * [ptd_gtfs_line] on the page every list of lines links to; it shows the line from ?line= in the address.
+ * [ptd_gtfs_stop_search] anywhere, e.g. on the home page; it leads to the page with [ptd_gtfs_stop].
+ * [ptd_gtfs_stop] shows the stop from ?stop= in the address, or a search field.
  */
 final class Shortcodes {
 
@@ -24,10 +26,20 @@ final class Shortcodes {
 		add_shortcode( 'ptd_gtfs_timetable', array( self::class, 'timetable' ) );
 		add_shortcode( 'ptd_gtfs_lines', array( self::class, 'lines' ) );
 		add_shortcode( 'ptd_gtfs_line', array( self::class, 'line' ) );
+		add_shortcode( 'ptd_gtfs_stop_search', array( self::class, 'stop_search' ) );
+		add_shortcode( 'ptd_gtfs_stop', array( self::class, 'stop' ) );
 	}
 
 	public static function line(): string {
 		return Renderer::line_page();
+	}
+
+	public static function stop_search(): string {
+		return Renderer::stop_search();
+	}
+
+	public static function stop(): string {
+		return Renderer::stop_page();
 	}
 
 	public static function lines( array|string $attributes ): string {

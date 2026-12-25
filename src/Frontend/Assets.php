@@ -17,6 +17,7 @@ final class Assets {
 	private const LINE_TABS_SCRIPT  = 'ptd-gtfs-schedules-line-tabs';
 	private const CLOCK_SCRIPT      = 'ptd-gtfs-schedules-timetable-clock';
 	private const ROUTE_MAP_SCRIPT  = 'ptd-gtfs-schedules-route-map';
+	private const SEARCH_SCRIPT     = 'ptd-gtfs-schedules-stop-search';
 
 	public static function register(): void {
 		$base_url = plugins_url( 'assets/', PTD_GTFS_SCHEDULES_FILE );
@@ -26,6 +27,7 @@ final class Assets {
 		self::register_footer_script( self::LINE_TABS_SCRIPT, $base_url . 'js/line-tabs.js' );
 		self::register_footer_script( self::CLOCK_SCRIPT, $base_url . 'js/timetable-clock.js' );
 		self::register_footer_script( self::ROUTE_MAP_SCRIPT, $base_url . 'js/route-map.js' );
+		self::register_footer_script( self::SEARCH_SCRIPT, $base_url . 'js/stop-search.js' );
 	}
 
 	public static function enqueue_styles(): void {
@@ -46,6 +48,10 @@ final class Assets {
 
 	public static function enqueue_route_map(): void {
 		wp_enqueue_script( self::ROUTE_MAP_SCRIPT );
+	}
+
+	public static function enqueue_stop_search(): void {
+		wp_enqueue_script( self::SEARCH_SCRIPT );
 	}
 
 	private static function register_footer_script( string $handle, string $url ): void {
