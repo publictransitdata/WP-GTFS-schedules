@@ -48,6 +48,18 @@ final class Schema {
 	}
 
 	/**
+	 * Right after a bulk load the database still believes the tables are almost empty and may read
+	 * millions of stop times to answer a query about one stop.
+	 */
+	public static function refresh_statistics( string $set ): void {
+		global $wpdb;
+
+		foreach ( array_keys( self::definitions() ) as $name ) {
+			$wpdb->query( $wpdb->prepare( 'ANALYZE TABLE %i', self::table( $name, $set ) ) );
+		}
+	}
+
+	/**
 	 * @throws ImportError When the database refuses the swap; the live data is then left untouched.
 	 */
 	public static function promote_staging(): void {

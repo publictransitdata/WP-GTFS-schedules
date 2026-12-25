@@ -30,7 +30,6 @@ final class LinePage {
 	private const DIRECTION_ARG = 'direction';
 	private const STOP_ARG      = 'stop';
 	private const TRIP_ARG      = 'trip';
-	private const OPTION        = 'ptd_gtfs_schedules_line_page';
 
 	public static function register(): void {
 		foreach ( array( 'save_post', 'deleted_post', 'trashed_post', 'untrashed_post' ) as $hook ) {
@@ -43,14 +42,14 @@ final class LinePage {
 	}
 
 	public static function forget(): void {
-		delete_option( self::OPTION );
+		self::page()->forget();
 	}
 
 	/**
 	 * @return string Empty when the site has no line page yet.
 	 */
 	public static function url( Line $line ): string {
-		$url = self::page_url( array( self::QUERY_ARG => $line->badge->route_id ) );
+		$url = self::page()->url( array( self::QUERY_ARG => $line->badge->route_id ) );
 
 		/**
 		 * Filters the address of a line's page, for sites with their own routing.
@@ -62,6 +61,26 @@ final class LinePage {
 	}
 
 	/**
+	 * The line's page opened on one direction and stop.
+	 *
+	 * @param Line   $line
+	 * @param int    $direction Position in the line's list of directions.
+	 * @param string $stop_id
+	 * @return string Empty when the site has no line page yet.
+	 */
+	public static function url_at_stop( Line $line, int $direction, string $stop_id ): string {
+		$url = self::url( $line );
+
+		return '' === $url ? '' : add_query_arg(
+			array(
+				self::DIRECTION_ARG => $direction,
+				self::STOP_ARG      => rawurlencode( $stop_id ),
+			),
+			$url
+		);
+	}
+
+	/**
 	 * @param string            $route_id
 	 * @param string            $trip_id
 	 * @param DateTimeImmutable $service_date Trips after midnight belong to the day before.
@@ -69,7 +88,7 @@ final class LinePage {
 	 * @return string Empty when the site has no line page yet.
 	 */
 	public static function trip_url( string $route_id, string $trip_id, DateTimeImmutable $service_date, string $stop_id ): string {
-		$url = self::page_url(
+		$url = self::page()->url(
 			array(
 				self::QUERY_ARG            => $route_id,
 				self::TRIP_ARG             => $trip_id,
@@ -198,47 +217,15 @@ final class LinePage {
 		return sprintf( __( 'Line %s', 'ptd-gtfs-schedules' ), $line->name() );
 	}
 
-	/**
-	 * @param array<string, string> $args
-	 */
-	private static function page_url( array $args ): string {
-		$page = self::page_id();
-
-		return $page ? add_query_arg( array_map( 'rawurlencode', $args ), get_permalink( $page ) ) : '';
-	}
-
 	private static function query_arg( string $name ): string {
 		return sanitize_text_field( wp_unslash( $_GET[ $name ] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only navigation.
 	}
 
 	private static function page_id(): int {
-		$page = get_option( self::OPTION );
-
-		if ( false === $page ) {
-			$page = self::find_page();
-			update_option( self::OPTION, $page );
-		}
-
-		return (int) $page;
+		return self::page()->id();
 	}
 
-	/**
-	 * The oldest published page or post with the Line block or the [ptd_gtfs_line] shortcode.
-	 */
-	private static function find_page(): int {
-		global $wpdb;
-
-		return (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT ID FROM %i
-				WHERE post_status = 'publish' AND post_type IN ('page', 'post')
-					AND ( post_content LIKE %s OR post_content LIKE %s OR post_content LIKE %s )
-				ORDER BY ID LIMIT 1",
-				$wpdb->posts,
-				'%' . $wpdb->esc_like( '<!-- wp:ptd-gtfs-schedules/line ' ) . '%',
-				'%' . $wpdb->esc_like( '[ptd_gtfs_line]' ) . '%',
-				'%' . $wpdb->esc_like( '[ptd_gtfs_line ' ) . '%'
-			)
-		);
+	private static function page(): BlockPage {
+		return new BlockPage( 'ptd_gtfs_schedules_line_page', 'ptd-gtfs-schedules/line', 'ptd_gtfs_line' );
 	}
 }

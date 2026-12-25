@@ -5,6 +5,7 @@
 namespace PtdGtfsSchedules\Admin;
 
 use PtdGtfsSchedules\FeedInfo;
+use PtdGtfsSchedules\Frontend\Assets;
 use PtdGtfsSchedules\Import\Importer;
 use PtdGtfsSchedules\Import\ImportState;
 use PtdGtfsSchedules\Schedule\Stops;
@@ -51,12 +52,12 @@ final class SettingsPage {
 			return;
 		}
 
-		wp_enqueue_style( 'ptd-gtfs-schedules-admin', plugins_url( 'assets/css/admin.css', PTD_GTFS_SCHEDULES_FILE ), array(), PTD_GTFS_SCHEDULES_VERSION );
+		wp_enqueue_style( 'ptd-gtfs-schedules-admin', Assets::url( 'assets/css/admin.css' ), array(), Assets::version( 'assets/css/admin.css' ) );
 		wp_enqueue_script(
 			'ptd-gtfs-schedules-admin-import',
-			plugins_url( 'assets/js/admin-import.js', PTD_GTFS_SCHEDULES_FILE ),
+			Assets::url( 'assets/js/admin-import.js' ),
 			array(),
-			PTD_GTFS_SCHEDULES_VERSION,
+			Assets::version( 'assets/js/admin-import.js' ),
 			array( 'in_footer' => true )
 		);
 	}
@@ -348,6 +349,10 @@ final class SettingsPage {
 			array(
 				__( 'Create a page for timetables', 'ptd-gtfs-schedules' ),
 				__( 'Create one page with the Line timetable block. Every Lines block on the site links there, and it shows the route and timetables of the chosen line.', 'ptd-gtfs-schedules' ),
+			),
+			array(
+				__( 'Let riders search for their stop', 'ptd-gtfs-schedules' ),
+				__( 'Create one page with the Stop block, then add the Stop search block wherever riders should find it, for example on the home page. The search opens the chosen stop on that page.', 'ptd-gtfs-schedules' ),
 			),
 		);
 		?>

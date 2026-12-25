@@ -12,6 +12,7 @@ use PtdGtfsSchedules\Frontend\Blocks;
 use PtdGtfsSchedules\Frontend\LinePage;
 use PtdGtfsSchedules\Frontend\RestController;
 use PtdGtfsSchedules\Frontend\Shortcodes;
+use PtdGtfsSchedules\Frontend\StopPage;
 use PtdGtfsSchedules\Import\ImportScheduler;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,6 +27,7 @@ final class Plugin {
 		add_action( 'init', array( Shortcodes::class, 'register' ) );
 		add_action( 'init', array( Blocks::class, 'register' ) );
 		LinePage::register();
+		StopPage::register();
 		add_action( 'enqueue_block_editor_assets', array( Blocks::class, 'describe_feed_to_editor' ) );
 		add_action( 'rest_api_init', array( RestController::class, 'register_routes' ) );
 

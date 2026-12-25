@@ -16,21 +16,23 @@ defined( 'ABSPATH' ) || exit;
 final class Blocks {
 
 	private const LINES = 'ptd-gtfs-schedules/lines';
-	private const LINE  = 'ptd-gtfs-schedules/line';
+
+	/** Folder in blocks/, also the block's name after the namespace => method that renders it. */
+	private const RENDERERS = array(
+		'lines'       => 'render_lines',
+		'line'        => 'render_line',
+		'stop-search' => 'render_stop_search',
+		'stop'        => 'render_stop',
+	);
 
 	public static function register(): void {
-		register_block_type(
-			PTD_GTFS_SCHEDULES_DIR . '/blocks/lines',
-			array( 'render_callback' => array( self::class, 'render_lines' ) )
-		);
+		foreach ( self::RENDERERS as $block => $renderer ) {
+			register_block_type(
+				PTD_GTFS_SCHEDULES_DIR . "/blocks/{$block}",
+				array( 'render_callback' => array( self::class, $renderer ) )
+			);
 
-		register_block_type(
-			PTD_GTFS_SCHEDULES_DIR . '/blocks/line',
-			array( 'render_callback' => array( self::class, 'render_line' ) )
-		);
-
-		foreach ( array( self::LINES, self::LINE ) as $block ) {
-			wp_set_script_translations( self::editor_script( $block ), 'ptd-gtfs-schedules' );
+			wp_set_script_translations( self::editor_script( "ptd-gtfs-schedules/{$block}" ), 'ptd-gtfs-schedules' );
 		}
 	}
 
@@ -40,6 +42,14 @@ final class Blocks {
 
 	public static function render_line(): string {
 		return Renderer::line_page( true );
+	}
+
+	public static function render_stop_search(): string {
+		return Renderer::stop_search( true );
+	}
+
+	public static function render_stop(): string {
+		return Renderer::stop_page( true );
 	}
 
 	/**

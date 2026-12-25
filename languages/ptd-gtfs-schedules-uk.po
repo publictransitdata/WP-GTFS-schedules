@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-23T19:11:43+00:00\n"
-"PO-Revision-Date: 2026-10-31T17:47:27+00:00\n"
+"PO-Revision-Date: 2026-12-24T16:58:12+00:00\n"
 "Language: uk\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -69,7 +69,7 @@ msgid "Settings"
 msgstr "Налаштування"
 
 #: src/Admin/SettingsPage.php:93
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:387
 msgid "Report a problem or suggest an idea"
 msgstr "Повідомити про проблему або запропонувати ідею"
 
@@ -94,7 +94,7 @@ msgid "Find a stop"
 msgstr "Пошук зупинки"
 
 #: src/Admin/SettingsPage.php:154
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:359
 msgid "Getting started"
 msgstr "Як почати"
 
@@ -184,10 +184,12 @@ msgid "Stop name, code or id"
 msgstr "Назва, код або ID зупинки"
 
 #: src/Admin/SettingsPage.php:295
+#: templates/stop-search.php:35
 msgid "Search"
 msgstr "Шукати"
 
 #: src/Admin/SettingsPage.php:299
+#: src/Frontend/StopResults.php:45
 msgid "No stops found."
 msgstr "Зупинок не знайдено."
 
@@ -233,19 +235,27 @@ msgstr "Створіть окрему сторінку з розкладами"
 msgid "Create one page with the Line timetable block. Every Lines block on the site links there, and it shows the route and timetables of the chosen line."
 msgstr "Створіть окрему сторінку з блоком «Розклади маршрутів». Усі блоки «Маршрути» на сайті ведуть туди, а вона відображає маршрут і його розклади."
 
-#: src/Admin/SettingsPage.php:381
+#: src/Admin/SettingsPage.php:353
+msgid "Let riders search for their stop"
+msgstr "Додайте пошук зупинки"
+
+#: src/Admin/SettingsPage.php:354
+msgid "Create one page with the Stop block, then add the Stop search block wherever riders should find it, for example on the home page. The search opens the chosen stop on that page."
+msgstr "Створіть окрему сторінку з блоком «Зупинка», а блок «Пошук зупинки» додайте там, де він потрібен пасажирам, наприклад на головній. Вибрана в пошуку зупинка відкриється на цій сторінці."
+
+#: src/Admin/SettingsPage.php:385
 msgid "Problems and ideas"
 msgstr "Проблеми та ідеї"
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:386
 msgid "Something does not work, or a feature is missing? Open an issue on GitHub: every report helps us make the plugin better."
 msgstr "Щось не працює або бракує якоїсь фічі? Створіть issue на GitHub: кожне зголошення допомагає зробити плагін кращим."
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:391
 msgid "Contact"
 msgstr "Контакти"
 
-#: src/Admin/SettingsPage.php:398
+#: src/Admin/SettingsPage.php:402
 msgid "PTD GTFS Schedules by Public Transit Data."
 msgstr "PTD GTFS Schedules від Public Transit Data."
 
@@ -282,39 +292,76 @@ msgid "The feed is missing required files: %s"
 msgstr "У фіді бракує обов'язкових файлів: %s"
 
 #. translators: %s: line name, e.g. "N8"
-#: src/Frontend/LinePage.php:198
-#: templates/trip.php:69
+#: src/Frontend/LinePage.php:217
+#: templates/trip.php:68
 #, php-format
 msgid "Line %s"
 msgstr "Маршрут %s"
 
-#: src/Frontend/Renderer.php:80
-#: src/Frontend/Renderer.php:120
-#: src/Frontend/Renderer.php:251
+#: src/Frontend/Renderer.php:84
+#: src/Frontend/Renderer.php:124
+#: src/Frontend/Renderer.php:234
+#: src/Frontend/Renderer.php:252
+#: src/Frontend/Renderer.php:340
 msgid "PTD GTFS Schedules: no feed has been imported yet."
 msgstr "PTD GTFS Schedules: фід ще не імпортовано."
 
-#: src/Frontend/Renderer.php:86
+#: src/Frontend/Renderer.php:90
 msgid "PTD GTFS Schedules: the feed has no lines of the chosen transport modes."
 msgstr "PTD GTFS Schedules: у фіді немає маршрутів вибраних видів транспорту."
 
-#: src/Frontend/Renderer.php:133
+#: src/Frontend/Renderer.php:137
 msgid "This line is not in the current timetable. Choose a line:"
 msgstr "Цього маршруту немає в чинному розкладі. Виберіть маршрут:"
 
-#: src/Frontend/Renderer.php:150
+#: src/Frontend/Renderer.php:154
 msgid "This trip does not run on this day."
 msgstr "Цей рейс не курсує в цей день."
 
-#: src/Frontend/Renderer.php:151
+#: src/Frontend/Renderer.php:155
 msgid "This trip is no longer in the timetable."
 msgstr "Цього рейсу вже немає в розкладі."
 
+#: src/Frontend/Renderer.php:238
+msgid "PTD GTFS Schedules: publish a page with the Stop block first; the search opens stops there."
+msgstr "PTD GTFS Schedules: спершу опублікуйте сторінку з блоком «Зупинка», пошук відкриває зупинки на ній."
+
+#: src/Frontend/Renderer.php:264
+msgid "This stop is not in the current timetable. Find another stop:"
+msgstr "Цієї зупинки немає в чинному розкладі. Знайдіть іншу:"
+
 #. translators: %s: stop id
-#: src/Frontend/Renderer.php:258
+#: src/Frontend/Renderer.php:347
 #, php-format
 msgid "PTD GTFS Schedules: there is no stop with id \"%s\" in the feed."
 msgstr "PTD GTFS Schedules: у фіді немає зупинки з ID «%s»."
+
+#. translators: %d: number of letters
+#: src/Frontend/StopResults.php:41
+#, php-format
+msgid "Type at least %d letter of the name."
+msgid_plural "Type at least %d letters of the name."
+msgstr[0] "Введіть щонайменше %d літеру назви."
+msgstr[1] "Введіть щонайменше %d літери назви."
+msgstr[2] "Введіть щонайменше %d літер назви."
+
+#. translators: %d: number of stops listed
+#: src/Frontend/StopResults.php:50
+#, php-format
+msgid "The first %d stop. Type more of the name to narrow it down."
+msgid_plural "The first %d stops. Type more of the name to narrow them down."
+msgstr[0] "Показано першу %d зупинку. Уточніть назву, щоб звузити пошук."
+msgstr[1] "Показано перші %d зупинки. Уточніть назву, щоб звузити пошук."
+msgstr[2] "Показано перші %d зупинок. Уточніть назву, щоб звузити пошук."
+
+#. translators: %d: number of stops
+#: src/Frontend/StopResults.php:54
+#, php-format
+msgid "%d stop found."
+msgid_plural "%d stops found."
+msgstr[0] "Знайдено %d зупинку."
+msgstr[1] "Знайдено %d зупинки."
+msgstr[2] "Знайдено %d зупинок."
 
 #. translators: 1: table name, 2: database error
 #: src/Import/BatchInsert.php:54
@@ -361,7 +408,7 @@ msgid "The feed has no usable stop times."
 msgstr "У фіді немає правильних годин відправлення."
 
 #. translators: 1: number of stops, 2: number of trips, 3: number of stop times
-#: src/Import/Importer.php:238
+#: src/Import/Importer.php:239
 #, php-format
 msgid "Import finished: %1$s stops, %2$s trips, %3$s stop times."
 msgstr "Імпорт завершено. Зупинок: %1$s, рейсів: %2$s, відправлень: %3$s."
@@ -494,17 +541,18 @@ msgid "Departs"
 msgstr "Відправлення"
 
 #: templates/line.php:74
-#: templates/trip.php:109
+#: templates/trip.php:108
 msgid "on request"
 msgstr "на вимогу"
 
 #: templates/line.php:79
-#: templates/trip.php:113
+#: templates/stop.php:40
+#: templates/trip.php:112
 msgid "getting off only"
 msgstr "лише висадка"
 
 #: templates/line.php:81
-#: templates/trip.php:115
+#: templates/trip.php:114
 msgid "getting on only"
 msgstr "лише посадка"
 
@@ -561,7 +609,7 @@ msgstr "Напрямки"
 #. translators: %s: where the line goes, e.g. "Jelitkowo"
 #. translators: %s: where the trip goes, e.g. "Jelitkowo"
 #: templates/line.php:186
-#: templates/trip.php:81
+#: templates/trip.php:80
 #, php-format
 msgid "Towards %s"
 msgstr "У напрямку %s"
@@ -575,7 +623,7 @@ msgid "some trips only"
 msgstr "лише частина рейсів"
 
 #: templates/line.php:203
-#: templates/trip.php:93
+#: templates/trip.php:92
 msgid "Stops"
 msgstr "Зупинки"
 
@@ -615,23 +663,40 @@ msgstr "Цього дня відправлень немає."
 msgid "Next departure:"
 msgstr "Найближче відправлення:"
 
+#: templates/stop-search.php:32
+msgid "Find your stop"
+msgstr "Знайдіть свою зупинку"
+
+#: templates/stop-search.php:34
+msgid "Stop name"
+msgstr "Назва зупинки"
+
+#: templates/stop.php:24
+msgid "Timetables from this stop"
+msgstr "Розклади з цієї зупинки"
+
+#: templates/stop.php:38
+msgid "ends at this stop"
+msgstr "кінцева на цій зупинці"
+
 #. translators: short for "arrives at", before a time such as 14:32
-#: templates/trip.php:51
+#: templates/trip.php:50
 msgid "arr."
 msgstr "приб."
 
 #. translators: short for "departs at", before a time such as 14:38
-#: templates/trip.php:52
+#: templates/trip.php:51
 msgid "dep."
 msgstr "відпр."
 
 #. translators: %s: stop name
-#: templates/trip.php:67
+#: templates/trip.php:66
 #, php-format
 msgid "Timetable at %s"
 msgstr "Розклад на зупинці %s"
 
 #: blocks/line/editor.js:21
+#: blocks/stop/editor.js:21
 msgid "How this page works"
 msgstr "Як працює ця сторінка"
 
@@ -683,6 +748,22 @@ msgstr "Види транспорту"
 msgid "Tick the modes to show. With none ticked, the block shows them all."
 msgstr "Позначте види транспорту, які треба показати. Якщо нічого не позначено, блок показує всі."
 
+#: blocks/stop-search/editor.js:21
+msgid "How the search works"
+msgstr "Як працює пошук"
+
+#: blocks/stop-search/editor.js:22
+msgid "Stops open on the page with the Stop block. Create that page first."
+msgstr "Зупинки відкриваються на сторінці з блоком «Зупинка». Спершу створіть її."
+
+#: blocks/stop/editor.js:22
+msgid "Every Stop search block on the site leads to the page with this block, adding the chosen stop to the address. Visitors then see its next departures and its lines."
+msgstr "Кожен блок «Пошук зупинки» на сайті веде на сторінку з цим блоком і додає до адреси вибрану зупинку. Відвідувачі бачать її найближчі відправлення та маршрути."
+
+#: blocks/stop/editor.js:23
+msgid "Without a stop in the address, visitors see the search field."
+msgstr "Без зупинки в адресі відвідувачі бачать поле пошуку."
+
 #: blocks/line/block.json
 msgctxt "block title"
 msgid "Line timetable"
@@ -700,12 +781,16 @@ msgstr "маршрут"
 
 #: blocks/line/block.json
 #: blocks/lines/block.json
+#: blocks/stop-search/block.json
+#: blocks/stop/block.json
 msgctxt "block keyword"
 msgid "timetable"
 msgstr "розклад"
 
 #: blocks/line/block.json
 #: blocks/lines/block.json
+#: blocks/stop-search/block.json
+#: blocks/stop/block.json
 msgctxt "block keyword"
 msgid "GTFS"
 msgstr "GTFS"
@@ -729,3 +814,33 @@ msgstr "маршрути"
 msgctxt "block keyword"
 msgid "network"
 msgstr "мережа"
+
+#: blocks/stop-search/block.json
+msgctxt "block title"
+msgid "Stop search"
+msgstr "Пошук зупинки"
+
+#: blocks/stop-search/block.json
+msgctxt "block description"
+msgid "A field where riders find their stop by name. It opens stops on the page with the Stop block."
+msgstr "Поле, де пасажири знаходять свою зупинку за назвою. Зупинки відкриваються на сторінці з блоком «Зупинка»."
+
+#: blocks/stop-search/block.json
+msgctxt "block keyword"
+msgid "stop"
+msgstr "зупинка"
+
+#: blocks/stop/block.json
+msgctxt "block title"
+msgid "Stop"
+msgstr "Зупинка"
+
+#: blocks/stop/block.json
+msgctxt "block description"
+msgid "The stop a visitor chose: its next departures and its lines. Put it on one page: every Stop search block on the site leads there."
+msgstr "Зупинка, яку вибрав відвідувач: її найближчі відправлення та маршрути. Додайте блок на одну сторінку: туди ведуть усі блоки «Пошук зупинки» на сайті."
+
+#: blocks/stop/block.json
+msgctxt "block keyword"
+msgid "departures"
+msgstr "відправлення"

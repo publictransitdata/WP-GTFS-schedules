@@ -217,6 +217,7 @@ final class Importer {
 		$timezone         = $this->feed_timezone();
 		$uses_frequencies = FeedFormat::uses_frequencies( $state->directory );
 
+		Schema::refresh_statistics( Schema::STAGING );
 		Schema::promote_staging();
 		FeedCache::forget_all();
 

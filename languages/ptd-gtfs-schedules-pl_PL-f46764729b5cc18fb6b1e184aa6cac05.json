@@ -1,0 +1,24 @@
+{
+    "translation-revision-date": "2026-12-24T16:58:12+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "blocks\/stop\/editor.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pl_PL",
+                "plural-forms": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);"
+            },
+            "How this page works": [
+                "Jak dzia\u0142a ta strona"
+            ],
+            "Every Stop search block on the site leads to the page with this block, adding the chosen stop to the address. Visitors then see its next departures and its lines.": [
+                "Ka\u017cdy blok \u201eWyszukiwarka przystank\u00f3w\u201d w witrynie prowadzi do strony z tym blokiem i dodaje wybrany przystanek do adresu. Odwiedzaj\u0105cy widz\u0105 jego najbli\u017csze odjazdy i linie."
+            ],
+            "Without a stop in the address, visitors see the search field.": [
+                "Bez przystanku w adresie odwiedzaj\u0105cy widz\u0105 pole wyszukiwania."
+            ]
+        }
+    }
+}

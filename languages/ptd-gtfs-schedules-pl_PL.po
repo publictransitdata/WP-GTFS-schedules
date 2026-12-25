@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-23T19:11:43+00:00\n"
-"PO-Revision-Date: 2026-10-31T17:47:27+00:00\n"
+"PO-Revision-Date: 2026-12-24T16:58:12+00:00\n"
 "Language: pl_PL\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -69,7 +69,7 @@ msgid "Settings"
 msgstr "Ustawienia"
 
 #: src/Admin/SettingsPage.php:93
-#: src/Admin/SettingsPage.php:383
+#: src/Admin/SettingsPage.php:387
 msgid "Report a problem or suggest an idea"
 msgstr "Zgłoś problem lub zaproponuj pomysł"
 
@@ -94,7 +94,7 @@ msgid "Find a stop"
 msgstr "Znajdź przystanek"
 
 #: src/Admin/SettingsPage.php:154
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:359
 msgid "Getting started"
 msgstr "Pierwsze kroki"
 
@@ -184,10 +184,12 @@ msgid "Stop name, code or id"
 msgstr "Nazwa, kod lub ID przystanku"
 
 #: src/Admin/SettingsPage.php:295
+#: templates/stop-search.php:35
 msgid "Search"
 msgstr "Szukaj"
 
 #: src/Admin/SettingsPage.php:299
+#: src/Frontend/StopResults.php:45
 msgid "No stops found."
 msgstr "Nie znaleziono przystanków."
 
@@ -233,19 +235,27 @@ msgstr "Utwórz osobną stronę z rozkładami"
 msgid "Create one page with the Line timetable block. Every Lines block on the site links there, and it shows the route and timetables of the chosen line."
 msgstr "Utwórz jedną stronę z blokiem „Rozkład linii”. Wszystkie bloki „Linie” w witrynie prowadzą właśnie tam, a ona pokazuje trasę i rozkłady wybranej linii."
 
-#: src/Admin/SettingsPage.php:381
+#: src/Admin/SettingsPage.php:353
+msgid "Let riders search for their stop"
+msgstr "Dodaj wyszukiwarkę przystanków"
+
+#: src/Admin/SettingsPage.php:354
+msgid "Create one page with the Stop block, then add the Stop search block wherever riders should find it, for example on the home page. The search opens the chosen stop on that page."
+msgstr "Utwórz jedną stronę z blokiem „Przystanek”, a blok „Wyszukiwarka przystanków” dodaj tam, gdzie ma być dostępna dla pasażerów, np. na stronie głównej. Wybrany przystanek otworzy się na tej stronie."
+
+#: src/Admin/SettingsPage.php:385
 msgid "Problems and ideas"
 msgstr "Problemy i pomysły"
 
-#: src/Admin/SettingsPage.php:382
+#: src/Admin/SettingsPage.php:386
 msgid "Something does not work, or a feature is missing? Open an issue on GitHub: every report helps us make the plugin better."
 msgstr "Coś nie działa albo brakuje jakiejś funkcji? Utwórz zgłoszenie (issue) na GitHubie: każde zgłoszenie pomaga ulepszyć wtyczkę."
 
-#: src/Admin/SettingsPage.php:387
+#: src/Admin/SettingsPage.php:391
 msgid "Contact"
 msgstr "Kontakt"
 
-#: src/Admin/SettingsPage.php:398
+#: src/Admin/SettingsPage.php:402
 msgid "PTD GTFS Schedules by Public Transit Data."
 msgstr "PTD GTFS Schedules od Public Transit Data."
 
@@ -282,39 +292,76 @@ msgid "The feed is missing required files: %s"
 msgstr "W feedzie brakuje wymaganych plików: %s"
 
 #. translators: %s: line name, e.g. "N8"
-#: src/Frontend/LinePage.php:198
-#: templates/trip.php:69
+#: src/Frontend/LinePage.php:217
+#: templates/trip.php:68
 #, php-format
 msgid "Line %s"
 msgstr "Linia %s"
 
-#: src/Frontend/Renderer.php:80
-#: src/Frontend/Renderer.php:120
-#: src/Frontend/Renderer.php:251
+#: src/Frontend/Renderer.php:84
+#: src/Frontend/Renderer.php:124
+#: src/Frontend/Renderer.php:234
+#: src/Frontend/Renderer.php:252
+#: src/Frontend/Renderer.php:340
 msgid "PTD GTFS Schedules: no feed has been imported yet."
 msgstr "PTD GTFS Schedules: nie zaimportowano jeszcze żadnego feedu."
 
-#: src/Frontend/Renderer.php:86
+#: src/Frontend/Renderer.php:90
 msgid "PTD GTFS Schedules: the feed has no lines of the chosen transport modes."
 msgstr "PTD GTFS Schedules: w feedzie nie ma linii wybranych środków transportu."
 
-#: src/Frontend/Renderer.php:133
+#: src/Frontend/Renderer.php:137
 msgid "This line is not in the current timetable. Choose a line:"
 msgstr "Tej linii nie ma w obowiązującym rozkładzie. Wybierz linię:"
 
-#: src/Frontend/Renderer.php:150
+#: src/Frontend/Renderer.php:154
 msgid "This trip does not run on this day."
 msgstr "Ten kurs nie jest realizowany w tym dniu."
 
-#: src/Frontend/Renderer.php:151
+#: src/Frontend/Renderer.php:155
 msgid "This trip is no longer in the timetable."
 msgstr "Tego kursu nie ma już w rozkładzie."
 
+#: src/Frontend/Renderer.php:238
+msgid "PTD GTFS Schedules: publish a page with the Stop block first; the search opens stops there."
+msgstr "PTD GTFS Schedules: najpierw opublikuj stronę z blokiem „Przystanek”, wyszukiwarka otwiera na niej przystanki."
+
+#: src/Frontend/Renderer.php:264
+msgid "This stop is not in the current timetable. Find another stop:"
+msgstr "Tego przystanku nie ma w obowiązującym rozkładzie. Znajdź inny:"
+
 #. translators: %s: stop id
-#: src/Frontend/Renderer.php:258
+#: src/Frontend/Renderer.php:347
 #, php-format
 msgid "PTD GTFS Schedules: there is no stop with id \"%s\" in the feed."
 msgstr "PTD GTFS Schedules: w feedzie nie ma przystanku o ID „%s”."
+
+#. translators: %d: number of letters
+#: src/Frontend/StopResults.php:41
+#, php-format
+msgid "Type at least %d letter of the name."
+msgid_plural "Type at least %d letters of the name."
+msgstr[0] "Wpisz co najmniej %d literę nazwy."
+msgstr[1] "Wpisz co najmniej %d litery nazwy."
+msgstr[2] "Wpisz co najmniej %d liter nazwy."
+
+#. translators: %d: number of stops listed
+#: src/Frontend/StopResults.php:50
+#, php-format
+msgid "The first %d stop. Type more of the name to narrow it down."
+msgid_plural "The first %d stops. Type more of the name to narrow them down."
+msgstr[0] "Pokazano pierwszy %d przystanek. Wpisz więcej liter, aby zawęzić wyniki."
+msgstr[1] "Pokazano pierwsze %d przystanki. Wpisz więcej liter, aby zawęzić wyniki."
+msgstr[2] "Pokazano pierwsze %d przystanków. Wpisz więcej liter, aby zawęzić wyniki."
+
+#. translators: %d: number of stops
+#: src/Frontend/StopResults.php:54
+#, php-format
+msgid "%d stop found."
+msgid_plural "%d stops found."
+msgstr[0] "Znaleziono %d przystanek."
+msgstr[1] "Znaleziono %d przystanki."
+msgstr[2] "Znaleziono %d przystanków."
 
 #. translators: 1: table name, 2: database error
 #: src/Import/BatchInsert.php:54
@@ -361,7 +408,7 @@ msgid "The feed has no usable stop times."
 msgstr "Feed nie zawiera użytecznych godzin odjazdów."
 
 #. translators: 1: number of stops, 2: number of trips, 3: number of stop times
-#: src/Import/Importer.php:238
+#: src/Import/Importer.php:239
 #, php-format
 msgid "Import finished: %1$s stops, %2$s trips, %3$s stop times."
 msgstr "Import zakończony. Przystanki: %1$s, kursy: %2$s, godziny odjazdów: %3$s."
@@ -494,17 +541,18 @@ msgid "Departs"
 msgstr "Odjazd"
 
 #: templates/line.php:74
-#: templates/trip.php:109
+#: templates/trip.php:108
 msgid "on request"
 msgstr "na żądanie"
 
 #: templates/line.php:79
-#: templates/trip.php:113
+#: templates/stop.php:40
+#: templates/trip.php:112
 msgid "getting off only"
 msgstr "tylko wysiadanie"
 
 #: templates/line.php:81
-#: templates/trip.php:115
+#: templates/trip.php:114
 msgid "getting on only"
 msgstr "tylko wsiadanie"
 
@@ -561,7 +609,7 @@ msgstr "Kierunki"
 #. translators: %s: where the line goes, e.g. "Jelitkowo"
 #. translators: %s: where the trip goes, e.g. "Jelitkowo"
 #: templates/line.php:186
-#: templates/trip.php:81
+#: templates/trip.php:80
 #, php-format
 msgid "Towards %s"
 msgstr "Kierunek: %s"
@@ -575,7 +623,7 @@ msgid "some trips only"
 msgstr "tylko część kursów"
 
 #: templates/line.php:203
-#: templates/trip.php:93
+#: templates/trip.php:92
 msgid "Stops"
 msgstr "Przystanki"
 
@@ -615,23 +663,40 @@ msgstr "Brak odjazdów w tym dniu."
 msgid "Next departure:"
 msgstr "Najbliższy odjazd:"
 
+#: templates/stop-search.php:32
+msgid "Find your stop"
+msgstr "Znajdź swój przystanek"
+
+#: templates/stop-search.php:34
+msgid "Stop name"
+msgstr "Nazwa przystanku"
+
+#: templates/stop.php:24
+msgid "Timetables from this stop"
+msgstr "Rozkłady z tego przystanku"
+
+#: templates/stop.php:38
+msgid "ends at this stop"
+msgstr "kończy na tym przystanku"
+
 #. translators: short for "arrives at", before a time such as 14:32
-#: templates/trip.php:51
+#: templates/trip.php:50
 msgid "arr."
 msgstr "przyj."
 
 #. translators: short for "departs at", before a time such as 14:38
-#: templates/trip.php:52
+#: templates/trip.php:51
 msgid "dep."
 msgstr "odj."
 
 #. translators: %s: stop name
-#: templates/trip.php:67
+#: templates/trip.php:66
 #, php-format
 msgid "Timetable at %s"
 msgstr "Rozkład na przystanku %s"
 
 #: blocks/line/editor.js:21
+#: blocks/stop/editor.js:21
 msgid "How this page works"
 msgstr "Jak działa ta strona"
 
@@ -683,6 +748,22 @@ msgstr "Środki transportu"
 msgid "Tick the modes to show. With none ticked, the block shows them all."
 msgstr "Zaznacz środki transportu do pokazania. Jeśli nic nie zaznaczysz, blok pokaże wszystkie."
 
+#: blocks/stop-search/editor.js:21
+msgid "How the search works"
+msgstr "Jak działa wyszukiwarka"
+
+#: blocks/stop-search/editor.js:22
+msgid "Stops open on the page with the Stop block. Create that page first."
+msgstr "Przystanki otwierają się na stronie z blokiem „Przystanek”. Najpierw ją utwórz."
+
+#: blocks/stop/editor.js:22
+msgid "Every Stop search block on the site leads to the page with this block, adding the chosen stop to the address. Visitors then see its next departures and its lines."
+msgstr "Każdy blok „Wyszukiwarka przystanków” w witrynie prowadzi do strony z tym blokiem i dodaje wybrany przystanek do adresu. Odwiedzający widzą jego najbliższe odjazdy i linie."
+
+#: blocks/stop/editor.js:23
+msgid "Without a stop in the address, visitors see the search field."
+msgstr "Bez przystanku w adresie odwiedzający widzą pole wyszukiwania."
+
 #: blocks/line/block.json
 msgctxt "block title"
 msgid "Line timetable"
@@ -700,12 +781,16 @@ msgstr "trasa"
 
 #: blocks/line/block.json
 #: blocks/lines/block.json
+#: blocks/stop-search/block.json
+#: blocks/stop/block.json
 msgctxt "block keyword"
 msgid "timetable"
 msgstr "rozkład jazdy"
 
 #: blocks/line/block.json
 #: blocks/lines/block.json
+#: blocks/stop-search/block.json
+#: blocks/stop/block.json
 msgctxt "block keyword"
 msgid "GTFS"
 msgstr "GTFS"
@@ -729,3 +814,33 @@ msgstr "trasy"
 msgctxt "block keyword"
 msgid "network"
 msgstr "sieć"
+
+#: blocks/stop-search/block.json
+msgctxt "block title"
+msgid "Stop search"
+msgstr "Wyszukiwarka przystanków"
+
+#: blocks/stop-search/block.json
+msgctxt "block description"
+msgid "A field where riders find their stop by name. It opens stops on the page with the Stop block."
+msgstr "Pole, w którym pasażerowie znajdują swój przystanek po nazwie. Przystanki otwierają się na stronie z blokiem „Przystanek”."
+
+#: blocks/stop-search/block.json
+msgctxt "block keyword"
+msgid "stop"
+msgstr "przystanek"
+
+#: blocks/stop/block.json
+msgctxt "block title"
+msgid "Stop"
+msgstr "Przystanek"
+
+#: blocks/stop/block.json
+msgctxt "block description"
+msgid "The stop a visitor chose: its next departures and its lines. Put it on one page: every Stop search block on the site leads there."
+msgstr "Przystanek wybrany przez odwiedzającego: jego najbliższe odjazdy i linie. Umieść blok na jednej stronie: prowadzą do niej wszystkie bloki „Wyszukiwarka przystanków” w witrynie."
+
+#: blocks/stop/block.json
+msgctxt "block keyword"
+msgid "departures"
+msgstr "odjazdy"
