@@ -19,6 +19,7 @@ PTD GTFS Schedules turns the GTFS feed of a transport operator or authority into
 * **Lines**: every line of the network, grouped by transport mode (trams, buses, night lines etc.), optionally in tabs. Each line links to its own page.
 * **Line pages**: the directions of a line, a diagram of its route with the stops and the variants some trips take (detours, short workings, trips starting or ending elsewhere), and the timetable of the chosen stop. Departures that have left are greyed out and the next one is highlighted.
 * **Stop timetables**: all departures from a stop on a given day, for every line or for one.
+* **Stop search**: riders find their stop by name, also when they type "glowny" for "Główny". The stop's page shows its next departures and every line that calls there, each opening the line's timetable at that stop.
 * **Departure boards**: the next departures from a stop, updating themselves while the page is open.
 * **Trips**: every departure time opens its trip, from the first stop to the last, with the time at every stop. The rider's stop is highlighted, and the stops the trip has passed are greyed out.
 
@@ -43,6 +44,8 @@ PTD GTFS Schedules turns the GTFS feed of a transport operator or authority into
 
 * `[ptd_gtfs_lines]`: the list of lines. Options: `modes="tram,bus"`, `layout="destinations"`, `tabs="yes"`, `night="mixed"`, `heading="3"`.
 * `[ptd_gtfs_line]`: the line page. Put it, or the Line timetable block, on one page: every list of lines links there.
+* `[ptd_gtfs_stop_search]`: the search field, for any page.
+* `[ptd_gtfs_stop]`: the stop page. Put it, or the Stop block, on one page: every search leads there.
 * `[ptd_gtfs_timetable stop="123"]`: the timetable of a stop; add `route="7"` for one line only.
 * `[ptd_gtfs_departures stop="123" limit="8"]`: the next departures from a stop.
 
@@ -60,7 +63,8 @@ Something does not work, or a feature is missing? Open an issue on [GitHub](http
 2. Open **GTFS Schedules** in the admin menu. Enter the address of your GTFS feed, or upload its .zip file, and import it.
 3. Add the **Lines** block to a page, for example the home page.
 4. Create one page with the **Line timetable** block. Every Lines block on the site links to it.
-5. To show a single stop, look it up under **Find a stop** and paste its shortcode into any page.
+5. Create one page with the **Stop** block, and add the **Stop search** block wherever riders should find it.
+6. To show a single stop, look it up under **Find a stop** and paste its shortcode into any page.
 
 == Frequently Asked Questions ==
 
@@ -78,7 +82,7 @@ As often as you choose in the settings: daily, weekly or manually. Automatic upd
 
 = Can I link lines to my own pages? =
 
-Use the `ptd_gtfs_schedules_line_url` and `ptd_gtfs_schedules_trip_url` filters to give each line and each trip the address you want. The `ptd_gtfs_schedules_is_night_line` filter decides which lines count as night lines, and the `ptd_gtfs_schedules_imported` action runs after every import.
+Use the `ptd_gtfs_schedules_line_url`, `ptd_gtfs_schedules_stop_url` and `ptd_gtfs_schedules_trip_url` filters to give each line, stop and trip the address you want. The `ptd_gtfs_schedules_is_night_line` filter decides which lines count as night lines, and the `ptd_gtfs_schedules_imported` action runs after every import.
 
 = How do I credit the data publisher? =
 
