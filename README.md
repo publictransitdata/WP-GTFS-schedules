@@ -28,7 +28,7 @@ Import the feed once, add a block to a page, and the timetables stay current as 
 
 - Blocks for the block editor and shortcodes for any page.
 - Import from the feed's address or from an uploaded .zip file, then update it automatically every night or week.
-- Imports run in short steps with progress shown, so large feeds work on shared hosting too. Visitors keep seeing the old shedule until the new one is fully imported.
+- Imports run in short steps with progress shown, so large feeds work on shared hosting too. Visitors keep seeing the old schedule until the new one is fully imported.
 - A stop finder in the admin gives ready-to-paste shortcodes.
 - A WP-CLI command for imports from the server.
 
@@ -90,7 +90,7 @@ The plugin reads `agency.txt`, `stops.txt`, `routes.txt`, `trips.txt`, `stop_tim
 
 ## Privacy and external services
 
-The plugin does not use any service of its own. It downloads the GTFS feed only from the address that the site's administrator enters in its settings, when an import runs. No data about the site or its visitors is sent with the request. Departure boards update themselves through the site's own REST API.
+The plugin does not use any service of its own. It downloads the GTFS feed only from the address that the site's administrator enters in its settings, when an import runs. Like other requests WordPress makes, this one carries the WordPress version and the address of the site. No data about visitors is sent. Departure boards update themselves through the site's own REST API.
 
 ## Development
 

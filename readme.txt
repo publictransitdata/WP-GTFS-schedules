@@ -4,7 +4,7 @@ Tags: public transport, timetable, schedules, gtfs, transit
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,7 @@ PTD GTFS Schedules turns the GTFS feed of a transport operator or authority into
 = For editors and admins =
 
 * Blocks for the block editor and shortcodes for any page.
-* Import from the feed's address or from an uploaded .zip file, then user can configure automatical update every night or week.
+* Import from the feed's address or from an uploaded .zip file, then update it automatically every night or week.
 * Imports run in short steps with progress shown, so large feeds work on shared hosting too. Visitors keep seeing the old schedule until the new one is fully imported.
 * A stop finder in the admin gives ready-to-paste shortcodes.
 * WP-CLI command for imports from the server.
@@ -90,7 +90,7 @@ Many open data licences require it. Enter the credit under **Data source credit*
 
 == External services ==
 
-The plugin does not use any service of its own. It downloads the GTFS feed only from the address that the site's administrator enters in its settings, when an import runs: by hand, or automatically if automatic updates are switched on. No data about the site or its visitors is sent with the request.
+The plugin does not use any service of its own. It downloads the GTFS feed only from the address that the site's administrator enters in its settings, when an import runs: by hand, or automatically if automatic updates are switched on. Like other requests WordPress makes, this one carries the WordPress version and the address of the site. No data about visitors is sent.
 
 Departure boards update themselves through the site's own REST API; nothing is requested from other sites.
 
@@ -103,6 +103,11 @@ Departure boards update themselves through the site's own REST API; nothing is r
 
 == Changelog ==
 
+= 0.5.0 =
+* New: riders find their stop by name with the Stop search block.
+* New: the Stop block shows a stop's next departures and its lines, each opening the line's timetable at that stop.
+* Fixed: pages could load slowly right after an import on some databases.
+
 = 0.4.0 =
 * New: every departure time opens its trip, with the time at every stop.
 * New: arrival times are imported, so a trip shows when the vehicle arrives and leaves where it waits at a stop.
@@ -111,6 +116,9 @@ Departure boards update themselves through the site's own REST API; nothing is r
 * First public release.
 
 == Upgrade Notice ==
+
+= 0.5.0 =
+To let riders search for stops, create a page with the Stop block and add the Stop search block where they should find it.
 
 = 0.4.0 =
 Arrival times appear after the next import of the feed.
