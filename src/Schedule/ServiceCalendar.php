@@ -19,14 +19,22 @@ final class ServiceCalendar {
 	private const SERVICE_ADDED   = 1;
 	private const SERVICE_REMOVED = 2;
 
+	private const CACHED_DAYS_AROUND_TODAY = 31;
+
 	/**
 	 * @return string[] service_id values.
 	 */
 	public function services_on( DateTimeImmutable $date ): array {
-		return FeedCache::remember(
-			'services_' . $date->format( 'Ymd' ),
-			fn() => $this->find_services( (int) $date->format( 'Ymd' ), strtolower( $date->format( 'l' ) ) )
-		);
+		$find = fn() => $this->find_services( (int) $date->format( 'Ymd' ), strtolower( $date->format( 'l' ) ) );
+
+		return self::is_near_today( $date ) ? FeedCache::remember( 'services_' . $date->format( 'Ymd' ), $find ) : $find();
+	}
+
+	/**
+	 * Visitors can ask for any date in the address. Caching them all would let anyone fill the database.
+	 */
+	private static function is_near_today( DateTimeImmutable $date ): bool {
+		return abs( $date->getTimestamp() - time() ) <= self::CACHED_DAYS_AROUND_TODAY * DAY_IN_SECONDS;
 	}
 
 	private function find_services( int $day, string $weekday ): array {
