@@ -23,7 +23,15 @@ final class Templates {
 		ob_start();
 		load_template( $path, false, $args );
 
-		return (string) ob_get_clean();
+		return self::without_shortcodes( (string) ob_get_clean() );
+	}
+
+	/**
+	 * WordPress runs shortcodes in a page after its blocks are rendered, so a visitor's search or a
+	 * name in the feed such as "[gallery]" would run too. Browsers show the entity as a plain "[".
+	 */
+	public static function without_shortcodes( string $html ): string {
+		return str_replace( '[', '&#91;', $html );
 	}
 
 	/**

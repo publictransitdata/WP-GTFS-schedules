@@ -96,7 +96,7 @@ final class StopPage {
 	public static function page_heading( string $title, int $post_id = 0 ): string {
 		$name = in_the_loop() || is_singular() ? self::shown_stop_name( $post_id ) : '';
 
-		return '' !== $name ? esc_html( $name ) : $title;
+		return '' !== $name ? Templates::without_shortcodes( esc_html( $name ) ) : $title;
 	}
 
 	private static function shown_stop_name( int $post_id ): string {
