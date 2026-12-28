@@ -107,6 +107,8 @@ Departure boards update themselves through the site's own REST API; nothing is r
 * New: riders find their stop by name with the Stop search block.
 * New: the Stop block shows a stop's next departures and its lines, each opening the line's timetable at that stop.
 * Fixed: pages could load slowly right after an import on some databases.
+* Security: text from the feed or from a page's address can no longer run the site's shortcodes.
+* Security: requests for arbitrary dates no longer fill the database with cached values.
 
 = 0.4.0 =
 * New: every departure time opens its trip, with the time at every stop.
